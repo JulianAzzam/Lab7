@@ -2,6 +2,14 @@
 
 # Lab 7 — Multiplayer Tic-Tac-Toe
 
+## Project overview
+
+This project is a two-player Tic-Tac-Toe game. The server waits for both players, randomly assigns X and O, and independently chooses who goes first. It keeps the authoritative board, enforces turns, rejects illegal moves, and determines wins and draws.
+
+- **OCSF** handles the TCP connections and exchanges serializable messages defined in the `entities` module. The client sends a `Move`, and the server sends an updated `GameState` to both clients after each accepted move.
+- **GreenRobot EventBus** passes incoming messages and disconnect events from the OCSF client to the JavaFX controller within each client.
+- **JavaFX and FXML** provide the connection screen and game board. The controller uses `Platform.runLater` to update the board, turn indicator, and result on the JavaFX Application Thread.
+
 ## Build
 
 Install JDK 25 and Maven. Set `JAVA_HOME` to the JDK 25 installation and make sure `mvn -version` and `java -version` both report Java 25. Run from the project root.
@@ -30,9 +38,3 @@ The server hosts one match at a time. If a player leaves during play, the remain
 1. Start the server on one computer. Both computers must be on the same LAN.
 2. Find the server computer's LAN IP address, for example by running `ipconfig` on Windows and reading the active adapter's IPv4 address. If a firewall blocks connections, allow inbound TCP on the selected port for the private network.
 3. Start a client on each computer. Enter the server's LAN IP address and port in both clients. The client on the server computer can also use `localhost`.
-
-## Project structure and protocol
-
-- **entities** defines serializable records shared by both applications. Clients send a `Move` with a cell index from 0 to 8 in row-major order. The server sends a `GameState` snapshot with the board, phase, recipient's symbol, current turn, and winner where applicable. A `MoveRejected` reply goes to the requesting client when the server rejects its request.
-- **server** uses OCSF to manage connections. The game model validates moves and determines the result. The server sends each player an updated snapshot after every accepted move.
-- **client** uses OCSF for communication. EventBus carries incoming updates to the JavaFX controller, which renders the FXML screens on the JavaFX Application Thread.
