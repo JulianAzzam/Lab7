@@ -3,14 +3,51 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="il.cshaifasweng.OCSFMediatorExample.client.PrimaryController">
-   <children>
-      <Label text="Welcome" />
-      <Button mnemonicParsing="false" onAction="#sendWarning" text="Send me a warning!" />
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-</VBox>
+<StackPane prefWidth="380" prefHeight="440" xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="il.cshaifasweng.OCSFMediatorExample.client.PrimaryController">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <VBox fx:id="connectionScreen" alignment="CENTER" spacing="10">
+        <Label text="Connect to a Tic-Tac-Toe server" style="-fx-font-size: 18px;"/>
+        <VBox spacing="5" maxWidth="240">
+            <Label text="Server IP address or hostname"/>
+            <TextField fx:id="hostField" text="localhost" accessibleText="Server address" onAction="#connect"/>
+            <Label text="Port"/>
+            <TextField fx:id="portField" text="3000" accessibleText="Port" onAction="#connect"/>
+        </VBox>
+        <Button fx:id="connectButton" text="Connect" onAction="#connect"/>
+        <Label fx:id="connectionStatus" wrapText="true"/>
+    </VBox>
+    <VBox fx:id="gameScreen" alignment="CENTER" spacing="10" visible="false" managed="false">
+        <Label fx:id="symbolLabel" style="-fx-font-size: 17px;"/>
+        <Label fx:id="gameStatus" style="-fx-font-size: 16px;" wrapText="true"/>
+        <GridPane fx:id="boardGrid" alignment="CENTER" hgap="5" vgap="5"
+                  style="-fx-font-size: 24px;">
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 1, column 1"
+                    GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 1, column 2"
+                    GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 1, column 3"
+                    GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 2, column 1"
+                    GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 2, column 2"
+                    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 2, column 3"
+                    GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 3, column 1"
+                    GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 3, column 2"
+                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Button prefWidth="64" prefHeight="64" onAction="#playCell" accessibleText="Row 3, column 3"
+                    GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        </GridPane>
+        <Label fx:id="moveStatus" minHeight="26" wrapText="true"/>
+        <Button text="Back to connection" onAction="#returnToConnection"/>
+    </VBox>
+</StackPane>
